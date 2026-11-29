@@ -1,4 +1,4 @@
-# AuricEngine
+# Auric Engine
 
 This project is still in its early stages of development. I doubt it will ever be finished. It is mainly just for fun because I like the look of old school graphics.
 
