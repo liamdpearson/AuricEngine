@@ -255,22 +255,18 @@ std::pair<glm::vec3, glm::vec3> sampleLightAndDir(const glm::vec3& p)
     return pair;
 }
 
-// CLAUDE GENERATED FUNCTION
 static int pointToIndex(int x, int y, int z, int ny, int nz)
 {
     return (x * ny + y) * nz + z;
 }
 
-// CLAUDE GENERATED FUNCTION
 static glm::vec3 indexToPoint(int i, int ny, int nz)
 {
     return glm::vec3(i / (ny * nz), (i / nz) % ny, i % nz);
 }
 
-// CLAUDE GENERATED FUNCTION
-// takes in a point in space and returns the trilinearly interpolated
-// color and dominant light direction of that point based on the 8 known
-// values in the light grid that make up the cube around the point.
+// trilinear interpolation on the 8 points surrounding the point
+// returns light value along with dominant light direction
 std::pair<glm::vec3, glm::vec3> gridLightAt(const glm::vec3& p)
 {
     const std::vector<LightGridNode>& values = lightGrid.values;

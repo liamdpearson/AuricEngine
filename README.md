@@ -3,13 +3,6 @@
 This project is still in its early stages of development. I doubt it will ever be finished. It is mainly just for fun because I like the look of old school graphics.
 
 
-<p align="left">
-  <img src="github-images/lights.png" width="1000">
-</p>
-<p align="left">
-  <img src="github-images/zombie.png" width="1000">
-</p>
-
 ## Third Party Libraries
 - OpenGL 3.3 with GLFW and GLAD
 - glm for linear algebra types like vec3 and mat4
@@ -110,10 +103,7 @@ Prerequisites: GCC, git, and CMake 3.16 or newer.
 4. cmake --build build
 5. ./release
 
-
-## Short Term Goals:
-- Finish test scene
-
 ## Long Term Goals:
 - Add a decal system
 - Add a particle system
+- Multiplayer
