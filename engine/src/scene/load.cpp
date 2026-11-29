@@ -256,6 +256,7 @@ static std::unique_ptr<UIElement> buildUIElement(const json& node, UIElement* pa
     const std::string name = node.value("name", "Unnamed Object");
     const std::string type = node.value("type", "object");
     const std::string tag  = node.value("tag", "");
+    bool draw = node.value("draw", true);
     const json& t = node.at("uitransform");
 
     UITransform transform{t.at(0).get<float>() * Render::SW, t.at(1).get<float>() * Render::SH,
@@ -291,7 +292,7 @@ static std::unique_ptr<UIElement> buildUIElement(const json& node, UIElement* pa
         return nullptr;
     }
 
-    ui->setName(name); ui->setTag(tag);
+    ui->setName(name); ui->setTag(tag); ui->draw = draw;
     if (parent) ui->parent = parent;
 
     for (const json& child : node.value("children", json::array()))
@@ -307,7 +308,7 @@ namespace Auric::Scene
 {
 
 // set scene variables
-std::string startupScene = "assets/scenes/scene1.json";
+std::string startupScene = "";
 std::string pendingScene = "";
 
 
@@ -457,6 +458,7 @@ int loadConfig(const char* path)
         file >> scene;
 
         bool vsync = scene.value("vsync", false);
+        startupScene = scene.value("SSPath", "");
         if (vsync) glfwSwapInterval(1);
         else glfwSwapInterval(0);
 

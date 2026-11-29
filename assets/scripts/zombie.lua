@@ -15,6 +15,7 @@ local time = 0
 local attackTimer = 0.7
 
 local soundPlayer
+local leftHandSoundPlayer
 
 
 function start()
@@ -29,6 +30,13 @@ function start()
 
     sound = find.childObj("sound", self)
     soundPlayer = sound:getAudioSource()
+
+    lefthand = find.childObj("lefthand", self)
+    leftHandSoundPlayer = lefthand:getAudioSource()
+end
+
+function getHealth()
+    return health
 end
 
 function hit(damage)
@@ -55,6 +63,9 @@ end
 
 function attack()
     playerScript.hit(1)
+    num = math.random(1, 4)
+    leftHandSoundPlayer:Play("assets/sounds/punch" .. tostring(num) .. ".mp3")
+
 end
 
 function resolveMovement(deltaTime)
@@ -102,6 +113,7 @@ function update(deltaTime)
                     soundPlayer.volume = 8
                     soundPlayer:Play("assets/sounds/zombiegroan.mp3")
                 end
+
                 moveDir = toPlayer
                 moveDir.y = 0.0
                 moveDir:normalize()
@@ -122,7 +134,7 @@ function update(deltaTime)
             end
         end
 
-        capsule.velocity = capsule.velocity + moveDir * 33 * deltaTime
+        capsule.velocity = capsule.velocity + moveDir * 40 * deltaTime
     end
 
     resolveMovement(deltaTime)

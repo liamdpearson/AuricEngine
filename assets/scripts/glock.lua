@@ -3,6 +3,8 @@ local ammoIndicator
 local rig
 local zombies = {}
 
+local playerScript
+
 function start()
     rig = self:getRig()
     rig:setAnim(0)
@@ -13,6 +15,13 @@ function start()
     for _, z in ipairs(find.allWithTag("zombie")) do
         table.insert(zombies, { obj = z, capsule = z:getCapsuleCollider(), script = z:getScript() })
     end
+
+    player = find.obj("player")
+    playerScript = player:getScript()
+end
+
+function checkAllDead()
+    return next(zombies) == nil
 end
 
 local function shoot()
@@ -40,6 +49,21 @@ local function shoot()
 end
 
 function update(deltaTime)
+    if playerScript.getHealth() <= 0 then
+        return
+    end
+    remove = {}
+
+    for i, z in ipairs(zombies) do
+        if z.script.getHealth() <= 0 then
+            table.insert(remove, i)
+        end
+    end
+
+    for i, v in ipairs(remove) do
+        table.remove(zombies, v)
+    end
+
     if input.mousePressed(mouse.LEFT) and rig.currentAnim ~= 5 then
         if ammo > 1 then
             rig:setAnim(2, 0.01, 0)
@@ -60,6 +84,8 @@ function update(deltaTime)
     if input.keyPressed(key.R) and rig.currentAnim ~= 5 then
         rig:setAnim(5, 0.05, 0)
         ammo = 17
+        playSound2D("assets/sounds/reload.mp3", 0.3)
+
     end
 
     ammoIndicator.text = tostring(ammo)

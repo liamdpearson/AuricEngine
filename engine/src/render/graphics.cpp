@@ -1,4 +1,5 @@
 #include "include/scene/object.h"
+#include <chrono>
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb/stb_image.h"
 
@@ -23,8 +24,8 @@ namespace Auric::Render
 {
 
 double target_frame_duration;
-std::chrono::high_resolution_clock::time_point lastFrameTime = std::chrono::high_resolution_clock::now();
-std::chrono::high_resolution_clock::time_point currentFrameTime = std::chrono::high_resolution_clock::now();
+std::chrono::steady_clock::time_point lastFrameTime = std::chrono::steady_clock::now();
+std::chrono::steady_clock::time_point currentFrameTime = std::chrono::steady_clock::now();
 
 unsigned int shaderProgram;
 

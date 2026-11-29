@@ -1,4 +1,5 @@
 {
     "vsync": false,
-    "MAX_FPS": 1000.0
+    "MAX_FPS": 1000.0,
+    "SSPath": "assets/scenes/scene1.json"
 }

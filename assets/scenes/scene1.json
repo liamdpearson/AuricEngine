@@ -4,8 +4,8 @@
             "name": "zombie",
             "tag": "zombie",
             "transform": [
-                1.6, 7.05, -12.5,
-                -381.0, 0.0, 0.0,
+                1.6, 7.05, -9.65,
+                -217.0, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -47,6 +47,27 @@
                         }
                     ],
                     "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
                     "children": []
                 }
             ]
@@ -55,8 +76,8 @@
             "name": "zombie (1)",
             "tag": "zombie",
             "transform": [
-                -11.05, 7.05, -6.55,
-                -297.5, 0.0, 0.0,
+                4.35, 7.05, 10.95,
+                -479.0, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -98,6 +119,27 @@
                         }
                     ],
                     "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
                     "children": []
                 }
             ]
@@ -106,8 +148,8 @@
             "name": "zombie (2)",
             "tag": "zombie",
             "transform": [
-                1.6, 7.05, 10.3,
-                -169.5, 0.0, 0.0,
+                -2.25, 7.05, 2.1,
+                -328.5, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -149,6 +191,27 @@
                         }
                     ],
                     "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
                     "children": []
                 }
             ]
@@ -157,8 +220,8 @@
             "name": "zombie (3)",
             "tag": "zombie",
             "transform": [
-                1.6, 0.0, -12.5,
-                -421.0, 0.0, 0.0,
+                -5.25, 7.05, -9.6,
+                -416.5, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -200,6 +263,27 @@
                         }
                     ],
                     "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
                     "children": []
                 }
             ]
@@ -208,8 +292,8 @@
             "name": "zombie (4)",
             "tag": "zombie",
             "transform": [
-                -1.9, 0.0, -9.3,
-                -567.5, 0.0, 0.0,
+                0.0, 0.0, -9.6,
+                -352.0, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -251,6 +335,27 @@
                         }
                     ],
                     "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
                     "children": []
                 }
             ]
@@ -259,8 +364,8 @@
             "name": "zombie (5)",
             "tag": "zombie",
             "transform": [
-                -1.9, 0.0, -1.25,
-                -576.0, 0.0, 0.0,
+                -1.1, 0.0, 0.3,
+                -541.5, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -302,6 +407,27 @@
                         }
                     ],
                     "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
                     "children": []
                 }
             ]
@@ -310,8 +436,8 @@
             "name": "zombie (6)",
             "tag": "zombie",
             "transform": [
-                -8.85, 0.0, -4.4,
-                -501.5, 0.0, 0.0,
+                4.8, 0.0, -4.1,
+                -458.5, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -354,15 +480,36 @@
                     ],
                     "parentbonename": "Jaw_01",
                     "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
                 }
             ]
         },
         {
-            "name": "zombie (7)",
+            "name": "zombie (11)",
             "tag": "zombie",
             "transform": [
-                1.6, 0.0, -0.85,
-                -488.0, 0.0, 0.0,
+                6.8, 0.0, -4.05,
+                -458.5, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
             "components": [
@@ -404,6 +551,603 @@
                         }
                     ],
                     "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (12)",
+            "tag": "zombie",
+            "transform": [
+                5.85, 0.0, -3.65,
+                -458.5, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (15)",
+            "tag": "zombie",
+            "transform": [
+                7.85, 0.0, -3.1,
+                -458.5, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (14)",
+            "tag": "zombie",
+            "transform": [
+                3.85, 0.0, -3.65,
+                -458.5, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (13)",
+            "tag": "zombie",
+            "transform": [
+                3.15, 0.0, -4.25,
+                -458.5, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (7)",
+            "tag": "zombie",
+            "transform": [
+                -12.6, 0.0, -2.9,
+                -611.0, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (8)",
+            "tag": "zombie",
+            "transform": [
+                -18.2, 0.0, -8.65,
+                -779.5, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (9)",
+            "tag": "zombie",
+            "transform": [
+                -12.85, 0.0, -10.45,
+                -844.5, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "zombie (10)",
+            "tag": "zombie",
+            "transform": [
+                -12.85, 2.45, 10.75,
+                -948.5, 0.0, 0.0,
+                1.0, 1.0, 1.0
+            ],
+            "components": [
+                {
+                    "ID": 1,
+                    "meshpath": "assets/objects/zombie/zombie.fbx",
+                    "texpath": "assets/objects/zombie/zombie.png",
+                    "pixelated": false,
+                    "draw": true
+                },
+                {
+                    "ID": 8,
+                    "path": "assets/scripts/zombie.lua"
+                },
+                {
+                    "ID": 6,
+                    "radius": 0.2,
+                    "height": 1.73
+                }
+            ],
+            "parentbonename": "",
+            "children": [
+                {
+                    "name": "sound",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        86.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/zombiegroan.mp3",
+                            "volume": 8.0,
+                            "maxDistance": 20.0,
+                            "falloff": 1.0,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Jaw_01",
+                    "children": []
+                },
+                {
+                    "name": "lefthand",
+                    "tag": "",
+                    "transform": [
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        1.0, 1.0, 1.0
+                    ],
+                    "components": [
+                        {
+                            "ID": 7,
+                            "path": "assets/sounds/punch1.mp3",
+                            "volume": 1.0,
+                            "maxDistance": 5.0,
+                            "falloff": 0.5,
+                            "loop": false
+                        }
+                    ],
+                    "parentbonename": "Bone.022",
                     "children": []
                 }
             ]
@@ -419,9 +1163,9 @@
             "components": [
                 {
                     "ID": 1,
-                    "meshpath": "assets/objects/dungeon/FACILITY.obj",
-                    "texpath": "assets/objects/dungeon/FACILITY.png",
-                    "texscale": 10.0,
+                    "meshpath": "assets/objects/facility/facility.obj",
+                    "texpath": "assets/objects/facility/facility.png",
+                    "texscale": 1.0,
                     "pixelated": false,
                     "draw": true
                 },
@@ -439,7 +1183,7 @@
             "name": "player",
             "tag": "",
             "transform": [
-                0.0, 7.0, 0.0,
+                -11.05, 7.0, 10.7,
                 0.0, 0.0, 0.0,
                 1.0, 1.0, 1.0
             ],
@@ -978,10 +1722,48 @@
                     "children": []
                 }
             ]
+        },
+        {
+            "name": "deathscreen",
+            "type": "uiimage",
+            "tag": "",
+            "draw": false,
+            "uitransform": [0.5, 0.5, 0.0, 5.0, 5.0],
+            "imagepath": "assets/ui/black.png",
+            "children": [
+                {
+                    "name": "urdead",
+                    "type": "uitext",
+                    "tag": "",
+                    "uitransform": [0.0, 0.0, 0.0, 0.2, 0.2],
+                    "text": "You are dead.\nPress R to retry or Alt + F4 to quit.",
+                    "size": 40.0,
+                    "fontindex": 0,
+                    "color": [1.0, 0.0, 0.0],
+                    "anchorX": "c",
+                    "anchorY": "c",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "name": "winscreen",
+            "type": "uitext",
+            "tag": "",
+            "draw": false,
+            "uitransform": [0.5, 0.5, 0.0, 1.0, 1.0],
+            "text": "You Win.\nPress R to reload or Alt + F4 to quit.",
+            "size": 40.0,
+            "fontindex": 0,
+            "color": [1.0, 1.0, 1.0],
+            "anchorX": "c",
+            "anchorY": "c",
+            "children": []
         }
     ],
     "globalscripts": [
-        "assets/scripts/fps.lua"
+        "assets/scripts/fps.lua",
+        "assets/scripts/scene.lua"
     ],
     "ambient": 0.1,
     "lightmapResScalar": 0.025

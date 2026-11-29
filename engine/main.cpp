@@ -31,7 +31,7 @@ int main()
 
     Render::window = glfwCreateWindow(Render::SW, Render::SH, "Game Engine", moniter, NULL);
     if (!Render::window)
-    {
+   {
         std::cout << "Failed to create GLFW window\n";
         glfwTerminate();
         return -1;
@@ -130,25 +130,25 @@ int main()
     while(!glfwWindowShouldClose(Render::window))
     {
         // wait for frame cap
-        Render::currentFrameTime = std::chrono::high_resolution_clock::now();
+        Render::currentFrameTime = std::chrono::steady_clock::now();
         std::chrono::duration<double> elapsed = Render::currentFrameTime - Render::lastFrameTime;
 
-        // double time_left = target_frame_duration - elapsed.count();
-        //
-        // while (time_left > 0.016)
-        // {
-        //     std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        //     currentFrameTime = std::chrono::high_resolution_clock::now();
-        //     elapsed = currentFrameTime - lastFrameTime;
-        //     time_left = target_frame_duration - elapsed.count();
-        // }
-        //
-        // while (time_left > 0.0)
-        // {
-        //     currentFrameTime = std::chrono::high_resolution_clock::now();
-        //     elapsed = currentFrameTime - lastFrameTime;
-        //     time_left = target_frame_duration - elapsed.count();
-        // }
+        double time_left = Render::target_frame_duration - elapsed.count();
+
+        while (time_left > 0.016)
+        {
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            Render::currentFrameTime = std::chrono::steady_clock::now();
+            elapsed = Render::currentFrameTime - Render::lastFrameTime;
+            time_left = Render::target_frame_duration - elapsed.count();
+        }
+
+        while (time_left > 0.0)
+        {
+            Render::currentFrameTime = std::chrono::steady_clock::now();
+            elapsed = Render::currentFrameTime - Render::lastFrameTime;
+            time_left = Render::target_frame_duration - elapsed.count();
+        }
 
         // set dt
         Render::lastFrameTime = Render::currentFrameTime;

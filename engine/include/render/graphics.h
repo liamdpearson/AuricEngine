@@ -23,7 +23,7 @@ namespace Auric::Render
 {
 
 extern double target_frame_duration;
-extern std::chrono::high_resolution_clock::time_point lastFrameTime, currentFrameTime;
+extern std::chrono::steady_clock::time_point lastFrameTime, currentFrameTime;
 
 extern unsigned int shaderProgram;
 

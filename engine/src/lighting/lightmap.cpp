@@ -69,7 +69,7 @@ static bool GenUV2(xatlas::Atlas*& atlas, std::vector<float>& verts,
     xatlas::ChartOptions chartOptions;
     xatlas::PackOptions packOptions;
     packOptions.resolution = resolution;
-    packOptions.padding = 4;
+    packOptions.padding = 8;
 
     xatlas::Generate(atlas, chartOptions, packOptions);
 

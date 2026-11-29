@@ -23,6 +23,10 @@ function start()
     ads = false
 end
 
+function getHealth()
+    return health
+end
+
 function resolveMovement(deltaTime)
     self.transform.yaw = self.transform.yaw - input.mouseDX() * 0.05
     camnhands.transform.pitch = camnhands.transform.pitch + input.mouseDY() * 0.05
@@ -128,7 +132,9 @@ function hit(damage)
 end
 
 function update(deltaTime)
-
+    if health <= 0 then
+        return
+    end
     resolveMovement(deltaTime)
     resolveADS()
     resolveAnim()

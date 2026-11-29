@@ -1,5 +1,7 @@
 #include "include/lighting/lighting.h"
+#include "include/physics/raycast.h"
 
+#include <glm/ext/vector_float3.hpp>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>         // value_ptr (hand a matrix to OpenGL)
@@ -11,10 +13,10 @@
 #include <iostream>
 #include <algorithm>
 #include <utility>
+#include <queue>
 
 #include "include/lighting/lightmap.h"
 #include "include/scene/object.h"
-#include "include/physics/collisions.h"
 
 
 using namespace Auric;
@@ -254,11 +256,15 @@ std::pair<glm::vec3, glm::vec3> sampleLightAndDir(const glm::vec3& p)
 }
 
 // CLAUDE GENERATED FUNCTION
-// flattens a grid coordinate the same way bakeSceneLighting stored it,
-// walking x on the outside and z on the inside.
-static size_t gridIndex(int x, int y, int z, int ny, int nz)
+static int pointToIndex(int x, int y, int z, int ny, int nz)
 {
-    return ((size_t)x * ny + y) * nz + z;
+    return (x * ny + y) * nz + z;
+}
+
+// CLAUDE GENERATED FUNCTION
+static glm::vec3 indexToPoint(int i, int ny, int nz)
+{
+    return glm::vec3(i / (ny * nz), (i / nz) % ny, i % nz);
 }
 
 // CLAUDE GENERATED FUNCTION
@@ -267,12 +273,11 @@ static size_t gridIndex(int x, int y, int z, int ny, int nz)
 // values in the light grid that make up the cube around the point.
 std::pair<glm::vec3, glm::vec3> gridLightAt(const glm::vec3& p)
 {
-    const std::vector<std::pair<glm::vec3, glm::vec3>>& values = lightGrid.values;
+    const std::vector<LightGridNode>& values = lightGrid.values;
     const glm::vec3& min = lightGrid.min; const glm::vec3& max = lightGrid.max;
 
-    if (values.empty()) {
+    if (values.empty())
         return std::pair<glm::vec3, glm::vec3>{glm::vec3{ambient}, glm::vec3{0.0f}};
-    }
 
     // the grid holds one sample per unit, from min to max inclusive.
     int nx = (int)max.x - (int)min.x + 1;
@@ -305,30 +310,40 @@ std::pair<glm::vec3, glm::vec3> gridLightAt(const glm::vec3& p)
     float ty = fy - (float)y0;
     float tz = fz - (float)z0;
 
-    size_t i000 = gridIndex(x0, y0, z0, ny, nz);
-    size_t i100 = gridIndex(x1, y0, z0, ny, nz);
-    size_t i010 = gridIndex(x0, y1, z0, ny, nz);
-    size_t i110 = gridIndex(x1, y1, z0, ny, nz);
-    size_t i001 = gridIndex(x0, y0, z1, ny, nz);
-    size_t i101 = gridIndex(x1, y0, z1, ny, nz);
-    size_t i011 = gridIndex(x0, y1, z1, ny, nz);
-    size_t i111 = gridIndex(x1, y1, z1, ny, nz);
+    int i000 = pointToIndex(x0, y0, z0, ny, nz);
+    int i100 = pointToIndex(x1, y0, z0, ny, nz);
+    int i010 = pointToIndex(x0, y1, z0, ny, nz);
+    int i110 = pointToIndex(x1, y1, z0, ny, nz);
+    int i001 = pointToIndex(x0, y0, z1, ny, nz);
+    int i101 = pointToIndex(x1, y0, z1, ny, nz);
+    int i011 = pointToIndex(x0, y1, z1, ny, nz);
+    int i111 = pointToIndex(x1, y1, z1, ny, nz);
 
-    // blend the corner colors along x, then y, then z.
-    glm::vec3 lit00 = glm::mix(values[i000].first, values[i100].first, tx);
-    glm::vec3 lit10 = glm::mix(values[i010].first, values[i110].first, tx);
-    glm::vec3 lit01 = glm::mix(values[i001].first, values[i101].first, tx);
-    glm::vec3 lit11 = glm::mix(values[i011].first, values[i111].first, tx);
-    glm::vec3 lit = glm::mix(glm::mix(lit00, lit10, ty), glm::mix(lit01, lit11, ty), tz);
+    glm::vec3 lit{0.0f}, dir{0.0f};
 
-    // same blend for the directions. each corner points at whatever lit it
-    // most, so the weighted average of the 8 is the dominant direction here.
-    glm::vec3 dir00 = glm::mix(values[i000].second, values[i100].second, tx);
-    glm::vec3 dir10 = glm::mix(values[i010].second, values[i110].second, tx);
-    glm::vec3 dir01 = glm::mix(values[i001].second, values[i101].second, tx);
-    glm::vec3 dir11 = glm::mix(values[i011].second, values[i111].second, tx);
-    glm::vec3 dir = glm::mix(glm::mix(dir00, dir10, ty), glm::mix(dir01, dir11, ty), tz);
+    float total = 0.0f;
 
+    int indices[8] = {
+        i000, i100, i010, i110,
+        i001, i101, i011, i111
+    };
+    float weights[8] = {
+        (1-tx)*(1-ty)*(1-tz), tx*(1-ty)*(1-tz), (1-tx)*ty*(1-tz), tx*ty*(1-tz),
+        (1-tx)*(1-ty)*tz, tx*(1-ty)*tz, (1-tx)*ty*tz, tx*ty*tz
+    };
+
+    for (int i = 0; i < 8; ++i) {
+        LightGridNode node = lightGrid.values[indices[i]];
+        if (!node.valid) continue;
+        lit += node.color * weights[i];
+        dir += node.dir * weights[i];
+        total += weights[i];
+    }
+
+    if (total < 0.0001f)
+        return std::pair<glm::vec3, glm::vec3>{glm::vec3{ambient}, glm::vec3{0.0f}};
+
+    lit /= total;
     // averaging unit vectors doesn't give a unit vector, and corners that
     // cancel out or were never lit leave nothing to normalise.
     if (glm::dot(dir, dir) > 0.0f) dir = glm::normalize(dir);
@@ -398,6 +413,10 @@ void bakeSceneLighting()
     min.x = floor(min.x) - 1; min.y = floor(min.y) - 1; min.z = floor(min.z) - 1;
     max.x = floor(max.x) + 2; max.y = floor(max.y) + 2; max.z = floor(max.z) + 2;
 
+    int nx = max.x - min.x + 1;
+    int ny = max.y - min.y + 1;
+    int nz = max.z - min.z + 1;
+
     // create the BVH nodes for fast raycasting
     std::vector<Tri*> occluderRefs;
     for (Tri& t : occluders)
@@ -411,9 +430,10 @@ void bakeSceneLighting()
     };
     Physics::splitBVHnode(&rootNode);
 
-    std::cout << "Light Grid Dimensions(-X X -Y Y -Z Z):\n";
-    std::cout << min.x << ' ' << min.y << ' ' << min.z << ' ' 
-              << max.x << ' ' << max.y << ' ' << max.z << '\n';
+    std::cout << "Light Grid Dimensions(-X X -Y Y -Z Z): ";
+    std::cout << min.x << ' ' << max.x << ' ' << min.y << ' ' 
+              << max.y << ' ' << min.z << ' ' << max.z << '\n';
+
     
     // build light grid
     for (int x = min.x; x <= max.x; ++x)
@@ -423,11 +443,50 @@ void bakeSceneLighting()
             for (int z = min.z; z <= max.z; ++z)
             {
                 std::pair<glm::vec3, glm::vec3> litAndDir = sampleLightAndDir(glm::vec3(x, y, z));
-                lightGrid.values.push_back(litAndDir);
+                lightGrid.values.push_back(LightGridNode{litAndDir.first, litAndDir.second, false});
             }
         }
     }
+    
+    std::queue<int> queue;
 
+    // collects all nodes in the lightGrid that have
+    // been hit by a light and pushes them to the queue
+    for (int i = 0; i < (int)lightGrid.values.size(); ++i)
+    {
+        LightGridNode& node = lightGrid.values[i];
+        if (node.color != glm::vec3{ambient}) {
+            node.valid = true;
+            queue.push(i);
+        }
+    }
+
+    while (!queue.empty()) {
+        int i = queue.front();
+        glm::vec3 cur = indexToPoint(i, ny, nz);
+        queue.pop();
+
+        int x = int(cur.x); int y = int(cur.y); int z = int(cur.z);
+
+        // all potential neighbors that havent been seen before
+        std::vector<glm::vec3> neighbors;
+
+        if (x > 0      && !lightGrid.values[i - ny * nz].valid) neighbors.push_back(glm::vec3(x-1, y, z));
+        if (x < nx - 1 && !lightGrid.values[i + ny * nz].valid) neighbors.push_back(glm::vec3(x+1, y, z));
+        if (y > 0      && !lightGrid.values[i - nz].valid) neighbors.push_back(glm::vec3(x, y-1, z));
+        if (y < ny - 1 && !lightGrid.values[i + nz].valid) neighbors.push_back(glm::vec3(x, y+1, z));
+        if (z > 0      && !lightGrid.values[i - 1].valid) neighbors.push_back(glm::vec3(x, y, z-1));
+        if (z < nz - 1 && !lightGrid.values[i + 1].valid) neighbors.push_back(glm::vec3(x, y, z+1));
+
+        for (const glm::vec3& neighbor : neighbors) {
+            glm::vec3 pad = (neighbor - cur) * 0.001f;
+            if (!Physics::rayOccluded(min + cur - pad, min + neighbor + pad, Lighting::rootNode)) {
+                int j = pointToIndex(neighbor.x, neighbor.y, neighbor.z, ny, nz);
+                queue.push(j);
+                lightGrid.values[j].valid = true;
+            }
+        }
+    }
     // initialize and bake lightmaps
     forEachObj([](Object& obj) {
         MeshComponent* mesh = obj.getComponent<MeshComponent>();

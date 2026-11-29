@@ -42,9 +42,15 @@ struct RectLight: Light
     int longSideSegs;
 };
 
+struct LightGridNode
+{
+    glm::vec3 color, dir;
+    bool valid;
+};
+
 struct LightGrid
 {
-    std::vector<std::pair<glm::vec3, glm::vec3>> values;
+    std::vector<LightGridNode> values;
     glm::vec3 min{INFINITY}, max{-INFINITY};
 };
 
