@@ -22,7 +22,7 @@ https://www.youtube.com/watch?v=PBg-c9Rjqrc
 
 ## Features
 - Object hierarchy using 4x4 world matrices
-- Component based system with components: Mesh, Camera, Audiosource, Script, etc
+- Component based system with components: Mesh, Camera, Audiosource, Script, Rig, Collider, Capsule collider, Light map, and Glow
 - UI hierarchy with types: UIImage and UIText as children of UIElement
 - Basic collisions and raycasting for capsules
 - BVH for raycasting against static meshes
