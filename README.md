@@ -109,7 +109,10 @@ Prerequisites: GCC, git, and CMake 3.16 or newer.
 4. cmake --build build
 5. ./release
 
-## Long Term Goals:
+## TO DO:
 - Add a decal system
 - Add a particle system
-- Multiplayer
+- Add a multiplayer system
+- Make an editor
+- Add a way to cache a scenes light data 
+- Add more basic collisions
