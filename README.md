@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=PBg-c9Rjqrc
 ## Third Party Libraries
 - OpenGL 3.3 with GLFW and GLAD
 - glm for linear algebra types like vec3 and mat4
-- sol2 with for scripting in lua
+- sol2 for scripting in lua
 - nlohmann json for parsing scene files
 - miniaudio for audio
 - stb for image loading
@@ -27,7 +27,7 @@ https://www.youtube.com/watch?v=PBg-c9Rjqrc
 - Basic collisions and raycasting for capsules
 - BVH for raycasting against static meshes
 - Baked light maps for static meshes with point, line, and rectangle lights
-- Light grid for dynamic meshes containing light value and dominant light direction
+- Flood filled light grid for dynamic meshes containing light value and dominant light direction
 - Mesh support from .obj and .fbx files
 - Armature and animation support from .fbx files
 - Bone parenting support for children of rigged objects
