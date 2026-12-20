@@ -102,12 +102,14 @@ Prerequisites: MinGW/GCC, git, and CMake 3.16 or newer.
 5. ./release
 
 ### Linux
-Prerequisites: GCC, git, and CMake 3.16 or newer.
+Prerequisites: GCC, git, CMake 3.16 or newer, and OpenGL dev files.
 1. git clone https://github.com/liamdpearson/AuricEngine
 2. cd AuricEngine
 3. cmake -S . -B build
 4. cmake --build build
 5. ./release
+
+*If you can't look around while shooting you need to disable Mouse Pad: Disable While Typing*
 
 ## TO DO:
 - Add a decal system
