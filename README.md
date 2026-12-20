@@ -109,7 +109,7 @@ Prerequisites: GCC, git, CMake 3.16 or newer, and OpenGL dev files.
 4. cmake --build build
 5. ./release
 
-*If you can't look around while shooting you need to disable Mouse Pad: Disable While Typing*
+*If you can't look around while shooting you need to turn off Mouse Pad: Disable While Typing on your OS*
 
 ## TO DO:
 - Add a decal system
