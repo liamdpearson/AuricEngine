@@ -1,5 +1,8 @@
 # Auric Engine
 
+![GitHub top language](https://img.shields.io/github/languages/top/liamdpearson/AuricEngine?color=blue) ![GitHub Repo stars](https://img.shields.io/github/stars/liamdpearson/AuricEngine?style=flat&color=%3b3b3b)
+
+
 This project is still in its early stages of development. I doubt it will ever be finished. It is mainly just for fun because I like the look of old school graphics.
 
 <p align="left">
