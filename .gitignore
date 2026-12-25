@@ -2,6 +2,6 @@ build/
 editor/
 release.exe
 release
-r:eldbg.exe
+reldbg.exe
 editor.exe
 editor.ini
