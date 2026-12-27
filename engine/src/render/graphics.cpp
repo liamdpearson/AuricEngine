@@ -88,7 +88,9 @@ void main()
 
 const char* fragmentShaderSource = R"glsl(
 #version 330 core
-out vec4 FragColor;
+layout (location = 0) out vec4 FragColor;
+layout (location = 1) out vec4 FragLighting;
+
 
 in vec2 TexCoord;
 in vec3 Normal;
@@ -128,6 +130,8 @@ void main()
 
     vec4 t = texture(tex, TexCoord);
     FragColor = vec4(t.rgb * lit, t.a);
+    FragLighting = vec4(lit, 1.0);
+
 }
 )glsl";
 
@@ -211,7 +215,7 @@ std::pair<int, int> textureDimensions(const char* path)
     return {tw, th};
 }
 
-// uses stb to image files as textures.
+// uses stb to load image files as textures.
 unsigned int loadTexture(const char* src, bool pixelated, bool clampEdge)
 {
     unsigned int texture;
@@ -240,6 +244,43 @@ unsigned int loadTexture(const char* src, bool pixelated, bool clampEdge)
     }
 
     stbi_image_free(data);
+    return texture;
+}
+
+unsigned int loadFboColorTexture(int width, int height, bool pixelated, bool clampEdge)
+{
+    unsigned int texture;
+    glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+
+    GLenum format = GL_RGBA;
+    glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, NULL);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                    clampEdge ? GL_LINEAR : GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+                    pixelated ? GL_NEAREST : GL_LINEAR);
+
+    return texture;
+}
+
+unsigned int loadFboDepthTexture(int width, int height, bool pixelated, bool clampEdge)
+{
+    unsigned int texture;
+    glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, width, 
+                 height, 0, GL_DEPTH_COMPONENT, GL_FLOAT, NULL);
+
+    GLint wrap = clampEdge ? GL_CLAMP_TO_EDGE : GL_REPEAT;
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, wrap);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, wrap);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                    clampEdge ? GL_LINEAR : GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+                    pixelated ? GL_NEAREST : GL_LINEAR);
+
     return texture;
 }
 

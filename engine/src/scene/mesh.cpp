@@ -9,7 +9,6 @@
 
 #include "include/core/animation.h"
 #include "include/core/constants.h"
-#include "include/scene/object.h"
 
 
 using namespace Auric;

@@ -45,6 +45,10 @@ std::pair<int, int> textureDimensions(const char* path);
 
 unsigned int loadTexture(const char* src, bool pixelated, bool clampEdge = false);
 
+unsigned int loadFboColorTexture(int width, int height, bool pixelated, bool clampEdge = false);
+
+unsigned int loadFboDepthTexture(int width, int height, bool pixelated, bool clampEdge = false);
+
 unsigned int loadLightMap(std::vector<glm::vec3>& pixels, int width, int height);
 
 void configureCamera(CameraComponent*& cam);

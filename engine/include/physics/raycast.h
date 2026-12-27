@@ -18,6 +18,12 @@ struct BVHnode
     bool isLeaf = false;
 };
 
+struct RaycastHit
+{
+    Tri* tri;
+    glm::vec3 pos;
+};
+
 namespace Auric::Physics
 {
 
@@ -25,6 +31,11 @@ bool rayOccluded(const glm::vec3& origin, const glm::vec3& dir,
                         float maxDist, const BVHnode& node);
 
 bool rayOccluded(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node);
+
+RaycastHit* rayHit(const glm::vec3& origin, const glm::vec3& dir,
+                        float maxDist, const BVHnode& node);
+
+RaycastHit* rayHit(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node);
 
 float rayHitCapsule(const glm::vec3& origin, const glm::vec3& dir, float maxDist,
                    CapsuleColliderComponent* cap);

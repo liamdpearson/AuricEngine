@@ -138,7 +138,7 @@ bool rayOccluded(const glm::vec3& origin, const glm::vec3& dir,
     return false;
 }
 
-bool rayOccluded(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node)
+bool rayOccluded(const glm::vec3& origin, const glm::vec3& destination, const BVHnode& node)
 {
     glm::vec3 dir = destination - origin;
     float maxDist = glm::length(dir);
@@ -159,6 +159,35 @@ bool rayOccluded(const glm::vec3 &origin, const glm::vec3 &destination, const BV
 
 // }
 
+RaycastHit* rayHit(const glm::vec3& origin, const glm::vec3& dir,
+                        float maxDist, const BVHnode& node)
+{
+    if (!rayHitAABB(origin, dir, maxDist, node.aabb)) return nullptr;
+    if (node.isLeaf) {
+        for (Tri* t : node.tris) {
+            float d = rayHitTri(origin, dir, maxDist, *t);
+            if (d > 0.0f) {
+                RaycastHit* rh = new RaycastHit{t, origin + d * dir};
+                return rh;
+            } 
+        }
+    } else {
+        RaycastHit* left = rayHit(origin, dir, maxDist, *(node.left.get()));
+        RaycastHit* right = rayHit(origin, dir, maxDist, *(node.right.get()));
+        if (left) return left;
+        if (right) return right;
+    }
+
+    return nullptr;
+}
+
+RaycastHit* rayHit(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node)
+{
+    glm::vec3 dir = destination - origin;
+    float maxDist = glm::length(dir);
+    dir = glm::normalize(dir); 
+    return rayHit(origin, dir, maxDist, node);
+}
 
 static glm::vec3 centroid(const Tri& tri)
 {

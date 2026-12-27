@@ -91,6 +91,25 @@ class UIImage : public UIElement
         unsigned int VAO = 0, VBO = 0, EBO = 0;
     
     public:
+        UIImage(const UITransform& transform, int w, int h)
+        {
+            float width = w, height = h;
+            std::vector<float> verts = {
+                -width/2, -height/2, 0.0f, 0.0f,
+                -width/2,  height/2, 0.0f, 1.0f,
+                 width/2,  height/2, 1.0f, 1.0f,
+                 width/2, -height/2, 1.0f, 0.0f
+            };
+            std::vector<unsigned int> idx = std::vector<unsigned int>{
+                0, 1, 2,
+                0, 2, 3
+            };
+
+            this->setVertices(verts);
+            this->setIndices(idx);
+            this->transform = transform;
+        }
+
         UIImage(const UITransform& transform, const char* path)
         {
             std::pair<int, int> dimensions = Auric::Render::textureDimensions(path);

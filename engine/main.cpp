@@ -9,8 +9,11 @@
 #include "include/scene/object.h"
 #include "include/ui/ui.h"
 
+#include <cstdio>
+#include <glad/glad.h>
 #include <iostream>
 #include <algorithm>
+#include <nlohmann/json.hpp>
 #include <thread>
 #include <chrono>
 
@@ -29,7 +32,7 @@ int main()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    Render::window = glfwCreateWindow(Render::SW, Render::SH, "Game Engine", moniter, NULL);
+    Render::window = glfwCreateWindow(Render::SW, Render::SH, "Auric Engine", moniter, NULL);
     if (!Render::window)
    {
         std::cout << "Failed to create GLFW window\n";
@@ -48,10 +51,33 @@ int main()
         return -1;
     }
 
+    
     glViewport(0, 0, Render::SW, Render::SH);
     glfwSetFramebufferSizeCallback(Render::window, Render::framebuffer_size_callback);
 
     glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+
+    GLuint fbo;
+    glGenFramebuffers(1, &fbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    unsigned int color = Render::loadFboColorTexture(Render::SW, Render::SH, false, true);
+    unsigned int lighting = Render::loadFboColorTexture(Render::SW, Render::SH, false, true);
+    unsigned int depth = Render::loadFboDepthTexture(Render::SW, Render::SH, false, true);
+    
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, color, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, lighting, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depth, 0);
+
+    GLenum drawBuffers[2] = { GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1 };
+
+    glDrawBuffers(2, drawBuffers);
+
+    UITransform t = UITransform{Render::SW / 2.0f, Render::SH / 2.0f, 0.0f, 1.0f, -1.0f};
+    UIImage finalScreen = UIImage{t, Render::SW, Render::SH};
+    finalScreen.UploadUI();
+    finalScreen.ComposeUI();
 
     // build shader programs
     Render::buildShaderProgram();
@@ -168,7 +194,7 @@ int main()
         Input::endFrameInput();
 
 
-        // compute poses for rigs
+        // compute poses for rig}
         forEachObj([](Object& obj) {
             RigComponent* r = obj.getComponent<RigComponent>();
             if (!r) return;
@@ -227,7 +253,8 @@ int main()
         });
 
         // render here
-        glClearColor(0.2f, 0.1f, 0.3f, 1.0f);
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         glUseProgram(Render::shaderProgram);
         if (currentCam) {
@@ -286,8 +313,18 @@ int main()
         });
 
         glBindVertexArray(0);
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
         UI::beginUI();
+
+        // draw final screen
+        glUniformMatrix3fv(UI::uiModelLoc, 1, GL_FALSE, glm::value_ptr(finalScreen.getWorld()));
+        glUniform1i(UI::uiTextModeLoc, 0);
+
+        glBindTexture(GL_TEXTURE_2D, depth);
+        glBindVertexArray(finalScreen.getVAO());
+        glDrawElements(GL_TRIANGLES, finalScreen.getIndexCount(), GL_UNSIGNED_INT, 0);
+
 
         for (std::unique_ptr<UIElement>& ui : UI::uiRoots) ui->ComposeUI();
         for (std::unique_ptr<UIElement>& ui : UI::uiRoots) ui->DrawUI();
