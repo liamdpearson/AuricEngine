@@ -321,7 +321,7 @@ int main()
         glUniformMatrix3fv(UI::uiModelLoc, 1, GL_FALSE, glm::value_ptr(finalScreen.getWorld()));
         glUniform1i(UI::uiTextModeLoc, 0);
 
-        glBindTexture(GL_TEXTURE_2D, depth);
+        glBindTexture(GL_TEXTURE_2D, color);
         glBindVertexArray(finalScreen.getVAO());
         glDrawElements(GL_TRIANGLES, finalScreen.getIndexCount(), GL_UNSIGNED_INT, 0);
 
