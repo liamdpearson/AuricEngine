@@ -3,12 +3,15 @@
 #include "include/core/scripts.h"
 #include "include/lighting/lighting.h"
 #include "include/physics/collisions.h"
+#include "include/physics/decals.h"
+#include "include/physics/raycast.h"
 #include "include/render/graphics.h"
 #include "include/render/window.h"
 #include "include/scene/load.h"
 #include "include/scene/object.h"
 #include "include/ui/ui.h"
 
+#include <GLFW/glfw3.h>
 #include <cstdio>
 #include <glad/glad.h>
 #include <iostream>
@@ -20,10 +23,13 @@
 
 using namespace Auric;
 
+
 int main()
 {
+    // initalize GLFW
     if (!glfwInit()) { std::cout << "Failed to init GLFW\n"; return -1; }
 
+    // get primary monitor's width and height
     GLFWmonitor* moniter = glfwGetPrimaryMonitor();
     const GLFWvidmode* mode = glfwGetVideoMode(moniter);
     Render::SW = mode->width; Render::SH = mode->height;
@@ -32,6 +38,7 @@ int main()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
+    // create window
     Render::window = glfwCreateWindow(Render::SW, Render::SH, "Auric Engine", moniter, NULL);
     if (!Render::window)
    {
@@ -45,35 +52,40 @@ int main()
     if (glfwRawMouseMotionSupported())
         glfwSetInputMode(Render::window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
 
+    // load glad
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     {
         std::cout << "Failed to initialize GLAD\n";
         return -1;
     }
-
     
+    // set the viewport to be the whole screen
     glViewport(0, 0, Render::SW, Render::SH);
     glfwSetFramebufferSizeCallback(Render::window, Render::framebuffer_size_callback);
 
+    // enable depth testing so objects cover further objects
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
 
+    // initialize the fbo which holds color, lighting, and depth textures
     GLuint fbo;
     glGenFramebuffers(1, &fbo);
     glBindFramebuffer(GL_FRAMEBUFFER, fbo);
 
-    unsigned int color = Render::loadFboColorTexture(Render::SW, Render::SH, false, true);
-    unsigned int lighting = Render::loadFboColorTexture(Render::SW, Render::SH, false, true);
-    unsigned int depth = Render::loadFboDepthTexture(Render::SW, Render::SH, false, true);
+
+    Render::screenColor = Render::loadFboColorTexture(Render::SW, Render::SH, false, true);
+    Render::screenLighting = Render::loadFboColorTexture(Render::SW, Render::SH, false, true);
+    Render::screenDepth = Render::loadFboDepthTexture(Render::SW, Render::SH, false, true);
     
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, color, 0);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, lighting, 0);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depth, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, Render::screenColor, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, Render::screenLighting, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, Render::screenDepth, 0);
 
     GLenum drawBuffers[2] = { GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1 };
 
     glDrawBuffers(2, drawBuffers);
 
+    // initialize final screen image 
     UITransform t = UITransform{Render::SW / 2.0f, Render::SH / 2.0f, 0.0f, 1.0f, -1.0f};
     UIImage finalScreen = UIImage{t, Render::SW, Render::SH};
     finalScreen.UploadUI();
@@ -82,6 +94,11 @@ int main()
     // build shader programs
     Render::buildShaderProgram();
     UI::buildUIProgram();
+    Physics::buildDecalProgram();
+    Physics::initDecalRenderVars();
+
+    //TEMP
+    unsigned int bullethole = Render::loadTexture("assets/decals/bullethole.png", false);
 
     // set callbacks
     glfwSetKeyCallback(Render::window, Input::keyCallback);
@@ -132,13 +149,6 @@ int main()
         }
     });
 
-    // forEachObj([](Object& obj) {
-    //     AudioSourceComponent* aud = obj.getComponent<AudioSourceComponent>();
-    //     if (aud) {
-    //         Audio::playAudioSource(aud);
-    //     }
-    // });
-
     Lighting::bakeSceneLighting();
     Physics::collectSceneColliders();
 
@@ -176,25 +186,38 @@ int main()
             time_left = Render::target_frame_duration - elapsed.count();
         }
 
-        // set dt
+        // set deltatime 
         Render::lastFrameTime = Render::currentFrameTime;
         deltaTime = (float)(elapsed.count());
 
-        // call update fn in scripts
+        // call update function in scripts
         Scripting::updateScripts();
 
+        // swap the scene if there is a scene pending
         if (Scene::pendingScene != "") {
             if (!Scene::swapScene(Scene::pendingScene.c_str())) return 0;
             Scene::pendingScene = "";
         }
 
+        // ALT + F4 to close
         if (Input::keyHeld(GLFW_KEY_LEFT_ALT) && Input::keyPressed(GLFW_KEY_F4))
             glfwSetWindowShouldClose(Render::window, true);
 
+
+        // TEMP
+        if (Input::mouseButtonPressed(GLFW_MOUSE_BUTTON_1)) {
+            RaycastHit* rayhit = Physics::rayHit(currentCam->pos, currentCam->front, 100, Physics::rootNode);
+            if (rayhit) {
+                Physics::createDecal(rayhit, bullethole);
+                delete rayhit;
+            }
+        }
+
+        // resets inputs after every frame
         Input::endFrameInput();
 
 
-        // compute poses for rig}
+        // compute poses for rigs
         forEachObj([](Object& obj) {
             RigComponent* r = obj.getComponent<RigComponent>();
             if (!r) return;
@@ -252,11 +275,20 @@ int main()
             }
         });
 
-        // render here
+        // rebind frame buffer so objects get drawn to its texture
         glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+        // rebind screenDepth and reset draw buffers
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, Render::screenDepth, 0);
+        GLenum drawBuffers[2] = { GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1 };
+        glDrawBuffers(2, drawBuffers);
+        
+        // bg color
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         glUseProgram(Render::shaderProgram);
+
+        // set current camera
         if (currentCam) {
             Render::configureCamera(currentCam);
             Audio::updateAudio(currentCam->pos,
@@ -264,7 +296,7 @@ int main()
                         currentCam->up);
         }
 
-        // draw loop
+        // draw objects
         forEachObj([](Object& obj) {
             MeshComponent* mesh = obj.getComponent<MeshComponent>();
             if (!mesh) return;
@@ -312,21 +344,34 @@ int main()
             glDrawElements(GL_TRIANGLES, mesh->indexCount, GL_UNSIGNED_INT, 0);
         });
 
-        glBindVertexArray(0);
+        // detach depth from fbo cuz cant read a texture attached to an fbo you are writing too
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, 0, 0);
+
+        // only draw to color
+        glDrawBuffer(GL_COLOR_ATTACHMENT0);
+
+        // draw decals
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        Physics::drawDecals();
+        glDisable(GL_BLEND);
+
+        // unbind the frame buffer so next draw calls draw to screen
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
         UI::beginUI();
 
-        // draw final screen
+        // draw fbo color texture
         glUniformMatrix3fv(UI::uiModelLoc, 1, GL_FALSE, glm::value_ptr(finalScreen.getWorld()));
         glUniform1i(UI::uiTextModeLoc, 0);
-
-        glBindTexture(GL_TEXTURE_2D, color);
+        glBindTexture(GL_TEXTURE_2D, Render::screenColor);
         glBindVertexArray(finalScreen.getVAO());
         glDrawElements(GL_TRIANGLES, finalScreen.getIndexCount(), GL_UNSIGNED_INT, 0);
 
-
+        // compose ui elements
         for (std::unique_ptr<UIElement>& ui : UI::uiRoots) ui->ComposeUI();
+
+        // draw ui elements
         for (std::unique_ptr<UIElement>& ui : UI::uiRoots) ui->DrawUI();
 
         UI::endUI();
@@ -336,6 +381,7 @@ int main()
     }
 
     Audio::uninitAudio();
+    glDeleteFramebuffers(1, &fbo);
     glfwTerminate();
     return 0;
 }

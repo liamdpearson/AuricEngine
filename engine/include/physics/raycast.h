@@ -22,6 +22,7 @@ struct RaycastHit
 {
     Tri* tri;
     glm::vec3 pos;
+    glm::vec3 norm;
 };
 
 namespace Auric::Physics

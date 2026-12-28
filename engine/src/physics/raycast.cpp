@@ -7,6 +7,7 @@
 #include <vector>
 #include <algorithm>
 #include <memory>
+#include <iostream>
 
 
 namespace Auric::Physics
@@ -159,26 +160,48 @@ bool rayOccluded(const glm::vec3& origin, const glm::vec3& destination, const BV
 
 // }
 
-RaycastHit* rayHit(const glm::vec3& origin, const glm::vec3& dir,
-                        float maxDist, const BVHnode& node)
+static void getCanidates(const glm::vec3& origin, const glm::vec3& dir,
+                                float maxDist, const BVHnode& node,
+                                std::vector<std::pair<Tri*, float>>& canidates)
 {
-    if (!rayHitAABB(origin, dir, maxDist, node.aabb)) return nullptr;
+    if (!rayHitAABB(origin, dir, maxDist, node.aabb)) return;
     if (node.isLeaf) {
         for (Tri* t : node.tris) {
             float d = rayHitTri(origin, dir, maxDist, *t);
             if (d > 0.0f) {
-                RaycastHit* rh = new RaycastHit{t, origin + d * dir};
-                return rh;
+                std::pair<Tri*, float> canidate{t, d};
+                canidates.push_back(canidate);
             } 
         }
     } else {
-        RaycastHit* left = rayHit(origin, dir, maxDist, *(node.left.get()));
-        RaycastHit* right = rayHit(origin, dir, maxDist, *(node.right.get()));
-        if (left) return left;
-        if (right) return right;
+        getCanidates(origin, dir, maxDist, *(node.left.get()), canidates);
+        getCanidates(origin, dir, maxDist, *(node.right.get()), canidates);
+    }
+}
+
+
+RaycastHit* rayHit(const glm::vec3& origin, const glm::vec3& dir,
+                   float maxDist, const BVHnode& node)
+{
+    std::vector<std::pair<Tri*, float>> canidates;
+    getCanidates(origin, dir, maxDist, node, canidates);
+
+    std::cout << canidates.size();
+    if (canidates.empty()) return nullptr;
+
+    Tri* t = canidates[0].first;
+    float d = canidates[0].second;
+
+    for (int i = 1; i < (int)canidates.size(); ++i) {
+        if (canidates[i].second < d) {
+            t = canidates[i].first;
+            d = canidates[i].second;
+        }
     }
 
-    return nullptr;
+    glm::vec3 norm = glm::normalize(glm::cross(t->b - t->a, t->c - t->a));
+    RaycastHit* rh = new RaycastHit{t, origin + d * dir, norm};
+    return rh;
 }
 
 RaycastHit* rayHit(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node)

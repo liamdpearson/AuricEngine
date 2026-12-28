@@ -32,6 +32,11 @@ extern int modelLoc, projectionLoc, viewLoc, normalMatLoc, boneMatricesLoc, texS
 // fragment shader locations
 extern int texLoc, lightMapLoc, lightModeLoc, lightDirLoc, objectLightLoc, glowColorLoc, glowIntensityLoc;
 
+extern glm::mat4 view;
+extern glm::mat4 projection;
+
+extern unsigned int screenColor, screenLighting, screenDepth;
+
 extern const char* vertexShaderSource;
 extern const char* fragmentShaderSource;
 

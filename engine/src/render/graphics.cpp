@@ -5,6 +5,7 @@
 
 #include "include/render/graphics.h"
 #include "include/render/window.h"
+#include "include/lighting/lighting.h"
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
@@ -31,6 +32,11 @@ unsigned int shaderProgram;
 
 int modelLoc, projectionLoc, viewLoc, normalMatLoc, boneMatricesLoc, texScaleLoc;
 int texLoc, lightMapLoc, lightModeLoc, lightDirLoc, objectLightLoc, glowColorLoc, glowIntensityLoc;
+
+glm::mat4 view = glm::mat4{1.0f};
+glm::mat4 projection = glm::mat4{1.0f};
+
+unsigned int screenColor, screenLighting, screenDepth;
 
 const char* vertexShaderSource = R"glsl(
 #version 330 core
@@ -309,13 +315,13 @@ void configureCamera(CameraComponent*& cam)
     int frameBuffWidth, frameBuffHeight;
     glfwGetFramebufferSize(window, &frameBuffWidth, &frameBuffHeight);
 
-    glm::mat4 projection = glm::perspective(
+    projection = glm::perspective(
         glm::radians(cam->FOV),                          // fov
         (float)frameBuffWidth / (float)frameBuffHeight,  // window aspect ratio
         0.01f, 100.0f                                    // near and far clip dist
     );
 
-    glm::mat4 view = glm::lookAt(
+    view = glm::lookAt(
         cam->pos,
         cam->pos + cam->front,
         cam->up

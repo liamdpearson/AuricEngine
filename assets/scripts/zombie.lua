@@ -2,7 +2,7 @@ local mesh
 local capsule
 local rig
 
-local health = 5
+local health = 1
 
 local player
 local playerCapsule
