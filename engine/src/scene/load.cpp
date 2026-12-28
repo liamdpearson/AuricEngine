@@ -15,6 +15,7 @@
 #include "include/lighting/lighting.h"
 #include "include/lighting/lightmap.h"
 #include "include/physics/collisions.h"
+#include "include/render/decals.h"
 #include "include/render/graphics.h"
 #include "include/render/window.h"
 #include "include/scene/object.h"
@@ -389,6 +390,7 @@ int swapScene(const char* path)
     Lighting::lightmapResScalar = 0.01;
     for (Light* l : Lighting::lights) delete l;
     Lighting::lights.clear();
+    Render::decals.clear();
 
     if (!loadScene(path)) return 0;
     Scripting::loadScripts();

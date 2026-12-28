@@ -38,6 +38,7 @@ https://www.youtube.com/watch?v=PBg-c9Rjqrc
 - Scripting with lua exposing 7 engine systems (animation, physics, audio, input, UI, camera, object transforms)
 - 2D sound with volume and loop control
 - 3D sound with volume, falloff, and loop control
+- Decals with scale and depth control
 
 
 ## Code Structure
@@ -58,6 +59,7 @@ engine/
 │   │   ├── raycast.h
 │   │   └── types.h
 │   ├── render/
+│   │   ├── decals.h
 │   │   ├── graphics.h
 │   │   └── window.h
 │   ├── scene/
@@ -82,6 +84,7 @@ engine/
 │   │   ├── collisions.cpp
 │   │   └── raycast.cpp
 │   ├── render/
+│   │   ├── decals.cpp
 │   │   ├── graphics.cpp
 │   │   └── window.cpp
 │   ├── scene/
@@ -115,7 +118,6 @@ Prerequisites: GCC, git, CMake 3.16 or newer, and OpenGL dev files.
 *If you can't look around while shooting you need to turn off Mouse Pad: Disable While Typing on your OS*
 
 ## TO DO:
-- Add a decal system
 - Add a particle system
 - Add a multiplayer system
 - Make an editor
