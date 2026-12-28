@@ -7,7 +7,6 @@
 #include <vector>
 #include <algorithm>
 #include <memory>
-#include <iostream>
 
 
 namespace Auric::Physics
@@ -180,14 +179,13 @@ static void getCanidates(const glm::vec3& origin, const glm::vec3& dir,
 }
 
 
-RaycastHit* rayHit(const glm::vec3& origin, const glm::vec3& dir,
+std::optional<RaycastHit> rayHit(const glm::vec3& origin, const glm::vec3& dir,
                    float maxDist, const BVHnode& node)
 {
     std::vector<std::pair<Tri*, float>> canidates;
     getCanidates(origin, dir, maxDist, node, canidates);
 
-    std::cout << canidates.size();
-    if (canidates.empty()) return nullptr;
+    if (canidates.empty()) return std::nullopt;
 
     Tri* t = canidates[0].first;
     float d = canidates[0].second;
@@ -200,11 +198,10 @@ RaycastHit* rayHit(const glm::vec3& origin, const glm::vec3& dir,
     }
 
     glm::vec3 norm = glm::normalize(glm::cross(t->b - t->a, t->c - t->a));
-    RaycastHit* rh = new RaycastHit{t, origin + d * dir, norm};
-    return rh;
+    return RaycastHit{t, origin + d * dir, norm, d};
 }
 
-RaycastHit* rayHit(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node)
+std::optional<RaycastHit> rayHit(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node)
 {
     glm::vec3 dir = destination - origin;
     float maxDist = glm::length(dir);

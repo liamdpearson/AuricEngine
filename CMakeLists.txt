@@ -54,8 +54,8 @@ add_library(engine STATIC
     engine/src/lighting/lighting.cpp
     engine/src/lighting/lightmap.cpp
     engine/src/physics/collisions.cpp
-    engine/src/physics/decals.cpp
     engine/src/physics/raycast.cpp
+    engine/src/render/decals.cpp
     engine/src/render/graphics.cpp
     engine/src/render/window.cpp
     engine/src/scene/assets.cpp

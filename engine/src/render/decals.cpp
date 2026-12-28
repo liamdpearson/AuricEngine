@@ -1,16 +1,18 @@
 #include <glad/glad.h>
+#include <glm/ext/quaternion_common.hpp>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/random.hpp>
 
-#include "include/physics/decals.h"
 #include "include/physics/raycast.h"
+#include "include/render/decals.h"
 #include "include/render/graphics.h"
 #include <cstdlib>
 #include <glm/gtc/type_ptr.hpp>
+#include <glm/matrix.hpp>
 
 
-namespace Auric::Physics
+namespace Auric::Render
 {
 
 unsigned int decalProgram;
@@ -91,16 +93,22 @@ unsigned int decalVAO, decalVBO, decalEBO;
 
 std::vector<Decal> decals = {};
 
-void createDecal(RaycastHit* rayHit, unsigned int texture)
+void createDecal(RaycastHit rayHit, unsigned int texture, float scaleX,
+                 float scaleY, float depth, bool randomOrientation)
 {
-    glm::vec3 randomUp;
-    do {
-        randomUp = glm::sphericalRand(1.0f);
-    } while (glm::abs(glm::dot(rayHit->norm, randomUp)) > 0.999f);
+    glm::vec3 up;
+    if (randomOrientation) {
+        do {
+            up = glm::sphericalRand(1.0f);
+        } while (glm::abs(glm::dot(rayHit.norm, up)) > 0.999f);
+    } else {
+        up = rayHit.norm.y > 0.99f ? glm::vec3{1.0f, 0.0f, 0.0f} : glm::vec3{0.0f, 1.0f, 0.0f}; 
+    }
 
-    glm::mat4 invWorld = glm::lookAt(rayHit->pos, rayHit->pos + rayHit->norm, randomUp);
+    glm::mat4 world = glm::inverse(glm::lookAt(rayHit.pos, rayHit.pos + rayHit.norm, up));
+    world = glm::scale(world, glm::vec3(scaleX, scaleY, depth));
     
-    decals.push_back(Decal{glm::inverse(invWorld), invWorld, texture});
+    decals.push_back(Decal{world, glm::inverse(world), texture});
 }
 
 void initDecalRenderVars()

@@ -40,7 +40,7 @@ function getHealth()
 end
 
 function hit(damage)
-    if state == 3 then
+    if state == 3 or state == 4 then
         return
     end
 
@@ -48,16 +48,32 @@ function hit(damage)
     health = health - damage
     capsule.velocity = capsule.velocity - toPlayer:normalized() * 10.0
     if health <= 0 then
-        state = 3
+
+        forward = Vec3.new(
+            -math.sin(math.rad(self.transform.yaw)),
+            0.0,
+            -math.cos(math.rad(self.transform.yaw))
+        )
+
+        a = self.transform:pos()
+        a.y = a.y + capsule.height/2
+        b = a + 2 * forward
+
+        if raycast.occluded(a, b) then
+            state = 3
+        else
+            state = 4
+        end
+
         time = 0
         soundPlayer.volume = 10
         soundPlayer:Play("assets/sounds/zombiedeath.mp3")
-        rig:setAnim(3, 0.1, -2)
+        rig:setAnim(state, 0.1, -2)
     else
         num = math.random(1, 3)
         soundPlayer.volume = 5
         soundPlayer:Play("assets/sounds/zombiehit" .. tostring(num) .. ".mp3")
-        rig:setAnim(4, 0.1, state)
+        rig:setAnim(5, 0.1, state)
     end
 end
 
@@ -65,7 +81,6 @@ function attack()
     playerScript.hit(1)
     num = math.random(1, 4)
     leftHandSoundPlayer:Play("assets/sounds/punch" .. tostring(num) .. ".mp3")
-
 end
 
 function resolveMovement(deltaTime)
@@ -84,7 +99,7 @@ end
 function update(deltaTime)
     time = time + deltaTime
     
-    if state ~= 3 then
+    if state ~= 3 and state ~= 4 then
         if state == 2 then
             attackTimer = attackTimer - deltaTime
             if attackTimer <= 0.0 then
@@ -139,7 +154,7 @@ function update(deltaTime)
 
     resolveMovement(deltaTime)
     
-    if rig.currentAnim ~= state and rig.currentAnim ~= 4 then
+    if rig.currentAnim ~= state and rig.currentAnim ~= 5 then
         rig:setAnim(state, 0.5)
     end
 end

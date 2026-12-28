@@ -4,10 +4,12 @@
 #include "include/scene/object.h"
 #include "include/scene/load.h"
 #include "include/physics/collisions.h"
+#include "include/render/decals.h"
 #include "include/render/window.h"
 #include "include/core/input.h"
 #include "include/core/audio.h"
 #include "include/ui/ui.h"
+#include <cstdlib>
 #include <cstring>
 #include <vector>
 #include <fstream>
@@ -166,6 +168,12 @@ static void registerLuaAPI()
             Audio::stopAudioSource(audiosource); 
         }
     );
+    lua.new_usertype<RaycastHit>("RaycastHit",
+        "pos", &RaycastHit::pos,
+        "norm", &RaycastHit::norm,
+        "dist", &RaycastHit::dist
+
+    );
     lua.create_named_table("input",
         "keyPressed",   &Auric::Input::keyPressed,
         "keyHeld",      &Auric::Input::keyHeld,
@@ -223,21 +231,39 @@ static void registerLuaAPI()
             return Physics::rayOccluded(origin, destination, Physics::rootNode);
         }
     ));
-    raycast.set_function("hitCapsule", [](const glm::vec3& origin, const glm::vec3& dir, float maxDist,
-                                          CapsuleColliderComponent* cap) { // returns distance to capsule or -1 if doesnt hit
+    raycast.set_function("hit", sol::overload(
+        [](const glm::vec3& origin, const glm::vec3& dir, float maxDist) {
+            return Physics::rayHit(origin, dir, maxDist, Physics::rootNode);
+        },
+        [](const glm::vec3& origin, const glm::vec3& destination) {
+            return Physics::rayHit(origin, destination, Physics::rootNode);
+        }
+    ));
+    sol::table decal = lua.create_named_table("decal");
+    decal.set_function("createTexture", [](const char* path, bool pixelated) {
+            return Render::loadTexture(path, pixelated);
+        }
+    );
+    decal.set_function("spawnDecal", [](RaycastHit& rayhit, unsigned int texture, float scaleX,
+                                        float scaleY, float depth, bool randomOrientation) {
+            Render::createDecal(rayhit, texture, scaleX, scaleY, depth, randomOrientation);
+        }
+    );
+    raycast.set_function("hitCapsule", [](const glm::vec3& origin, const glm::vec3& dir,
+                                          float maxDist, CapsuleColliderComponent* cap) { // returns distance to capsule or -1 if doesnt hit
             return Physics::rayHitCapsule(origin, dir, maxDist, cap);
     });
     lua.set_function(
-        "swapScene", [](const std::string& path) { Auric::Scene::pendingScene = path; }
+        "swapScene", [](const std::string& path) { Scene::pendingScene = path; }
     );
     lua.set_function(
-        "playSound2D", [](const std::string& path, float vol) { Auric::Audio::playSound2D(path.c_str(), vol); }
+        "playSound2D", [](const std::string& path, float vol) { Audio::playSound2D(path.c_str(), vol); }
     );
     lua.set_function(
-        "setMasterVolume", [](float vol) { Auric::Audio::setMasterVolume(vol); }
+        "setMasterVolume", [](float vol) { Audio::setMasterVolume(vol); }
     );
     lua.set_function(
-        "quit", []() { glfwSetWindowShouldClose(Auric::Render::window, true); }
+        "quit", []() { glfwSetWindowShouldClose(Render::window, true); }
     );
 }
 

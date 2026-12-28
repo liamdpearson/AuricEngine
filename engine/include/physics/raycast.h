@@ -7,6 +7,7 @@
 
 #include <vector>
 #include <memory>
+#include <optional>
 
 
 struct BVHnode
@@ -23,6 +24,7 @@ struct RaycastHit
     Tri* tri;
     glm::vec3 pos;
     glm::vec3 norm;
+    float dist;
 };
 
 namespace Auric::Physics
@@ -33,10 +35,10 @@ bool rayOccluded(const glm::vec3& origin, const glm::vec3& dir,
 
 bool rayOccluded(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node);
 
-RaycastHit* rayHit(const glm::vec3& origin, const glm::vec3& dir,
+std::optional<RaycastHit> rayHit(const glm::vec3& origin, const glm::vec3& dir,
                         float maxDist, const BVHnode& node);
 
-RaycastHit* rayHit(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node);
+std::optional<RaycastHit> rayHit(const glm::vec3 &origin, const glm::vec3 &destination, const BVHnode& node);
 
 float rayHitCapsule(const glm::vec3& origin, const glm::vec3& dir, float maxDist,
                    CapsuleColliderComponent* cap);

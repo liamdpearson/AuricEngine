@@ -11,7 +11,7 @@ struct Decal
     unsigned int texture;
 };
 
-namespace Auric::Physics
+namespace Auric::Render
 {
 
 extern unsigned int decalProgram;
@@ -30,7 +30,8 @@ extern unsigned int decalVAO, decalVBO, decalEBO;
 
 extern std::vector<Decal> decals;
 
-void createDecal(RaycastHit* rayHit, unsigned int texture);
+void createDecal(RaycastHit rayHit, unsigned int texture, float scaleX,
+                 float scaleY, float depth, bool randomOrientation);
 
 void initDecalRenderVars();
 

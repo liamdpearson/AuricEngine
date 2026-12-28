@@ -3,8 +3,8 @@
 #include "include/core/scripts.h"
 #include "include/lighting/lighting.h"
 #include "include/physics/collisions.h"
-#include "include/physics/decals.h"
 #include "include/physics/raycast.h"
+#include "include/render/decals.h"
 #include "include/render/graphics.h"
 #include "include/render/window.h"
 #include "include/scene/load.h"
@@ -94,11 +94,8 @@ int main()
     // build shader programs
     Render::buildShaderProgram();
     UI::buildUIProgram();
-    Physics::buildDecalProgram();
-    Physics::initDecalRenderVars();
-
-    //TEMP
-    unsigned int bullethole = Render::loadTexture("assets/decals/bullethole.png", false);
+    Render::buildDecalProgram();
+    Render::initDecalRenderVars();
 
     // set callbacks
     glfwSetKeyCallback(Render::window, Input::keyCallback);
@@ -203,19 +200,8 @@ int main()
         if (Input::keyHeld(GLFW_KEY_LEFT_ALT) && Input::keyPressed(GLFW_KEY_F4))
             glfwSetWindowShouldClose(Render::window, true);
 
-
-        // TEMP
-        if (Input::mouseButtonPressed(GLFW_MOUSE_BUTTON_1)) {
-            RaycastHit* rayhit = Physics::rayHit(currentCam->pos, currentCam->front, 100, Physics::rootNode);
-            if (rayhit) {
-                Physics::createDecal(rayhit, bullethole);
-                delete rayhit;
-            }
-        }
-
         // resets inputs after every frame
         Input::endFrameInput();
-
 
         // compute poses for rigs
         forEachObj([](Object& obj) {
@@ -353,7 +339,7 @@ int main()
         // draw decals
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-        Physics::drawDecals();
+        Render::drawDecals();
         glDisable(GL_BLEND);
 
         // unbind the frame buffer so next draw calls draw to screen

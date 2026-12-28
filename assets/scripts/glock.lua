@@ -3,6 +3,9 @@ local ammoIndicator
 local rig
 local zombies = {}
 
+local bulletHoleDecalTex
+local bloodsplatterDecalTex
+
 local playerScript
 
 function start()
@@ -15,6 +18,9 @@ function start()
     for _, z in ipairs(find.allWithTag("zombie")) do
         table.insert(zombies, { obj = z, capsule = z:getCapsuleCollider(), script = z:getScript() })
     end
+
+    bulletHoleDecalTex = decal.createTexture("assets/decals/bullethole.png", false)
+    bloodsplatterDecalTex = decal.createTexture("assets/decals/bloodsplatter.png", false)
 
     player = find.obj("player")
     playerScript = player:getScript()
@@ -38,6 +44,17 @@ local function shoot()
                 closestDist = d
                 closestZombie = z
             end
+        end
+    end
+
+    hit = raycast.hit(origin, dir, 100)
+
+    if hit then
+        if hit.dist - closestDist < 3 and closestZombie ~= nil then
+            decal.spawnDecal(hit, bulletHoleDecalTex, 0.1, 0.1, 0.01, true)
+            decal.spawnDecal(hit, bloodsplatterDecalTex, 1.75, 1.75, 0.01, true)
+        else 
+            decal.spawnDecal(hit, bulletHoleDecalTex, 0.1, 0.1, 0.01, true)
         end
     end
 
